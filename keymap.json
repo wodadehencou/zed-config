@@ -23,6 +23,15 @@
     "bindings": {
       "space w": "workspace::Save",
       "space q": "pane::CloseActiveItem",
+      "#": "vim::MoveToNext",
+      "*": "vim::MoveToPrevious",
+    },
+  },
+  {
+    "context": "Editor && VimControl && vim_mode == visual",
+    "bindings": {
+      "#": "vim::MoveToNextMatch",
+      "*": "vim::MoveToPreviousMatch",
     },
   },
 ]

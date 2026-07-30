@@ -162,6 +162,8 @@
     "dock": "left",
   },
   "agent": {
+    "expand_terminal_card": false,
+    "expand_edit_card": false,
     "tool_permissions": {
       "tools": {
         "fetch": {
@@ -292,8 +294,8 @@
 
         // JVM heap size for JDTLS (maps to -Xms and -Xmx)
         // Accepts values like "512m", "1G", "4096m", etc.
-        "min_memory": "4G", // default: "1G"
-        "max_memory": "16G", // default: unset (no -Xmx limit)
+        "min_memory": "2G", // default: "1G"
+        "max_memory": "8G", // default: unset (no -Xmx limit)
 
         // Controls when to check for updates for JDTLS, Lombok, and Debugger
         // - "always" (default): Always check for and download the latest version
@@ -306,10 +308,10 @@
 
         // Use custom installations instead of managed downloads
         // When these are set, the extension will not download or manage these components
-        "jdtls_launcher": "/Users/jiamu/.local/jdtls/bin/jdtls",
-        "lombok_jar": "/Users/jiamu/.local/lombok.jar",
+        // "jdtls_launcher": "/Users/jiamu/.local/jdtls/bin/jdtls",
+        // "lombok_jar": "/Users/jiamu/.local/lombok.jar",
         // "java_debug_jar": "/path/to/your/com.microsoft.java.debug.plugin.jar",
-        "lsp_proxy_path": "/Users/jiamu/.local/bin/java-lsp-proxy",
+        // "lsp_proxy_path": "/Users/jiamu/.local/bin/java-lsp-proxy",
       },
       "initialization_options": {
         "settings": {
