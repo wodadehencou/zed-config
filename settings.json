@@ -8,10 +8,18 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 //
 {
-  // 禁用匿名数据上报
-  "auto_update_extensions": {
-    "java": false,
+  "diff_view_style": "split",
+  "diagnostics": {
+    "inline": {
+      "enabled": true,
+    },
+    "include_warnings": true,
   },
+  "diagnostics_max_severity": "error",
+  "scrollbar": {
+    "diagnostics": "error",
+  },
+
   "cli_default_open_behavior": "new_window",
   "agent_servers": {
     "claude-acp": {
@@ -136,7 +144,7 @@
   },
 
   "theme": {
-    "mode": "light",
+    "mode": "dark",
     "light": "Catppuccin Latte",
     "dark": "GitHub Dark Dimmed",
   },
@@ -158,6 +166,7 @@
     "dock": "left",
   },
   "project_panel": {
+    "show_diagnostics": "errors",
     "git_status_indicator": true,
     "dock": "left",
   },
@@ -229,7 +238,9 @@
   // =========================================================
   // 终端配置
   "terminal": {
-    "font_family": "AnonymicePro Nerd Font Mono",
+    "font_weight": 400.0,
+    "font_size": 16.0,
+    "font_family": "VictorMono Nerd Font Mono",
     // 启用在终端中选择文本时自动复制到剪贴板的功能
     "copy_on_select": true,
   },
@@ -319,13 +330,24 @@
             "configuration": {
               "runtimes": [
                 {
-                  "name": "JavaSE-1.8",
-                  "path": "/Library/Java/JavaVirtualMachines/temurin-8.jdk/Contents/Home",
-                },
-                {
                   "name": "JavaSE-11",
                   "path": "/opt/homebrew/opt/openjdk@11/libexec/openjdk.jdk/Contents/Home",
                   "default": true,
+                },
+                {
+                  "name": "JavaSE-17",
+                  "path": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
+                  "default": false,
+                },
+                {
+                  "name": "JavaSE-21",
+                  "path": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
+                  "default": false,
+                },
+                {
+                  "name": "JavaSE-26",
+                  "path": "/opt/homebrew/opt/openjdk@26/libexec/openjdk.jdk/Contents/Home",
+                  "default": false,
                 },
               ],
               "maven": {
