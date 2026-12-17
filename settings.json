@@ -8,6 +8,7 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 //
 {
+  "agent_ui_font_family": "LXGW WenKai",
   "diff_view_style": "split",
   "diagnostics": {
     "inline": {
@@ -22,13 +23,25 @@
 
   "cli_default_open_behavior": "new_window",
   "agent_servers": {
+    "OMP": {
+      "type": "custom",
+      "command": "/opt/homebrew/bin/omp",
+      "args": [
+        "acp"
+      ]
+    },
     "claude-acp": {
       "default_config_options": {
-        "model": "sonnet",
+        "effort": "default",
+        "mode": "bypassPermissions",
+        "model": "opus",
       },
       "type": "registry",
     },
     "codex-acp": {
+      "default_config_options": {
+        "model": "GLM-5.3-Local-joybuilder",
+      },
       "type": "registry",
     },
   },
@@ -171,6 +184,9 @@
     "dock": "left",
   },
   "agent": {
+    "sandbox_permissions": {
+      "allow_fs_write_all": false,
+    },
     "expand_terminal_card": false,
     "expand_edit_card": false,
     "tool_permissions": {
@@ -185,11 +201,12 @@
       },
     },
     "dock": "right",
-    "default_profile": "ask",
+    "default_profile": "write",
     "default_model": {
-      "provider": "JD-Claude",
-      "model": "Claude-Opus-4.8-joybuilder",
-      "enable_thinking": false,
+      "effort": "high",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "enable_thinking": true,
     },
     "favorite_models": [],
     "model_parameters": [],
@@ -299,7 +316,7 @@
       "settings": {
         // Path to a JDK 21+ used to run JDTLS.
         // Also accepts the legacy key "java.home".
-        "java_home": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
+        "java_home": "/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home",
         "lombok_support": true,
         "jdk_auto_download": false,
 
@@ -329,24 +346,24 @@
           "java": {
             "configuration": {
               "runtimes": [
-                {
-                  "name": "JavaSE-11",
-                  "path": "/opt/homebrew/opt/openjdk@11/libexec/openjdk.jdk/Contents/Home",
-                  "default": true,
-                },
+                // {
+                //   "name": "JavaSE-11",
+                //   "path": "/opt/homebrew/opt/openjdk@11/libexec/openjdk.jdk/Contents/Home",
+                //   "default": true,
+                // },
                 {
                   "name": "JavaSE-17",
-                  "path": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
+                  "path": "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home",
                   "default": false,
                 },
                 {
                   "name": "JavaSE-21",
                   "path": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
-                  "default": false,
+                  "default": true,
                 },
                 {
-                  "name": "JavaSE-26",
-                  "path": "/opt/homebrew/opt/openjdk@26/libexec/openjdk.jdk/Contents/Home",
+                  "name": "JavaSE-27",
+                  "path": "/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home",
                   "default": false,
                 },
               ],
@@ -363,6 +380,13 @@
   },
 
   "edit_predictions": {
-    "provider": "copilot",
+    "open_ai_compatible_api": {
+      "prediction_debounce": 75,
+      "prompt_format": "deepseek_coder",
+      "model": "DeepSeek-V4.1-Flash-Local-joybuilder",
+      "api_url": "http://llm-gw.jd.local/v1/completions",
+    },
+    "allow_data_collection": "no",
+    "provider": "open_ai_compatible_api",
   },
 }
